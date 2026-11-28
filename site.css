@@ -518,6 +518,9 @@ button:disabled {
   background: var(--accent);
   color: var(--forest);
 }
+.hero-mobile-arrow {
+  display: none;
+}
 .hero-text-link {
   padding-inline-start: 20px;
   border-inline-start: 1px solid rgba(255, 255, 255, 0.28);
@@ -1665,31 +1668,66 @@ footer :focus-visible {
   }
 }
 @media (max-width: 760px) {
-  .hero-media {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    aspect-ratio: 1672 / 941;
-    max-height: 400px;
+  .home-front .hero {
+    display: grid;
+    align-items: end;
+    min-height: clamp(570px, 82svh, 760px);
   }
-  .hero-media::after {
-    background: linear-gradient(0deg, #062d23, transparent 50%);
+  .home-front .hero-media::after {
+    background: linear-gradient(90deg, #06231dd9, #06231d40), linear-gradient(0deg, #061d18f5, #061d1800 82%);
   }
-  .hero-image {
-    object-position: right center;
+  .home-front .hero-image {
+    object-position: 62% center;
   }
-  .hero-carousel-controls {
-    position: relative;
-    inset: auto;
-    justify-content: flex-start;
-    padding-bottom: 14px;
-  }
-  .hero-inner {
+  .home-front .hero-inner {
     min-height: 0;
-    padding-block: 16px 18px;
+    padding-block: 48px 32px;
+  }
+  .home-front .hero-kicker {
+    margin-bottom: 16px;
+    padding: 6px 9px;
+    font-size: .68rem;
+    letter-spacing: .055em;
   }
   .home-front .hero h1 {
-    font-size: clamp(1.65rem, 5.2vw, 2.4rem);
+    max-width: 15ch;
+    font-size: clamp(2.15rem, 7.8vw, 3.8rem);
+    text-wrap: balance;
+  }
+  .home-front .hero p {
+    margin: 14px 0 16px;
+  }
+  .home-front .home-hero-actions {
+    display: grid;
+    max-width: 350px;
+    gap: 0;
+  }
+  .home-front .home-hero-actions a {
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid #ffffff45;
+    font-weight: 600;
+  }
+  .home-front .hero-link-circle {
+    order: 1;
+    width: auto;
+    height: auto;
+    border: 0;
+  }
+  .home-front .hero-mobile-arrow {
+    display: block;
+  }
+  .home-front .hero-search {
+    margin-top: 16px;
+    background: #fdfdf8;
+  }
+  .home-front .hero-search input {
+    min-width: 0;
+  }
+  .home-front .hero-carousel-controls {
+    display: none;
   }
   .hero-shortcuts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2959,6 +2997,9 @@ footer :focus-visible {
 .fitness-panel .amazon-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.fitness-carousel-controls {
+  display: none;
+}
 @media (max-width: 760px) {
   .fitness-panel .amazon-grid {
     grid-template-columns: none;
@@ -2968,6 +3009,29 @@ footer :focus-visible {
     overscroll-behavior-inline: contain;
     scroll-snap-type: inline mandatory;
     padding-bottom: 6px;
+  }
+  .fitness-carousel-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .fitness-carousel-controls button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--forest);
+  }
+  .fitness-carousel-controls button:enabled:hover {
+    border-color: var(--forest);
+  }
+  .fitness-carousel-controls button:disabled {
+    opacity: .45;
   }
   .fitness-panel .amazon-card {
     min-width: 0;

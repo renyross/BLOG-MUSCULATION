@@ -154,3 +154,77 @@ for (const quiz of document.querySelectorAll(".whey-quiz")) {
     link.focus();
   });
 }
+
+for (const controls of document.querySelectorAll(".fitness-carousel-controls")) {
+  const [previous, next] = controls.querySelectorAll("button");
+  const track = document.getElementById(previous.getAttribute("aria-controls"));
+  const grid = track.querySelector(".amazon-grid");
+
+  function update() {
+    if (!grid.clientWidth) return;
+    previous.disabled = grid.scrollLeft < 2;
+    next.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2;
+  }
+
+  function move(direction) {
+    const gap = Number.parseFloat(getComputedStyle(grid).columnGap);
+    const width = grid.firstElementChild.getBoundingClientRect().width;
+    grid.scrollBy({ left: direction * (width + gap), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+
+  previous.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  grid.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(grid);
+  update();
+}
+
+const hero = document.querySelector(".home-front .hero");
+if (hero) {
+  const images = [...hero.querySelectorAll(".hero-image")];
+  const controls = [...hero.querySelectorAll(".hero-carousel-controls button")];
+  const dots = controls.filter((button) => button.classList.contains("hero-carousel-dot"));
+  const pause = controls.at(-1);
+  const mobile = matchMedia("(max-width: 760px)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  let paused = reducedMotion.matches;
+  let hovering = false;
+  let timer;
+
+  function render() {
+    const visible = mobile.matches ? 0 : current;
+    images.forEach((image, index) => image.toggleAttribute("data-active", index === visible));
+    dots.forEach((dot, index) => dot.setAttribute("aria-pressed", String(index === visible)));
+    pause.setAttribute("aria-label", paused ? "Reprendre le défilement" : "Mettre le défilement en pause");
+    pause.textContent = paused ? "▶" : "Ⅱ";
+    clearTimeout(timer);
+    if (!mobile.matches && !paused && !hovering) {
+      timer = setTimeout(() => {
+        current = (current + 1) % images.length;
+        render();
+      }, 6500);
+    }
+  }
+
+  function select(index) {
+    paused = true;
+    current = (index + images.length) % images.length;
+    render();
+  }
+
+  controls[0].addEventListener("click", () => select(current - 1));
+  controls.at(-2).addEventListener("click", () => select(current + 1));
+  dots.forEach((dot, index) => dot.addEventListener("click", () => select(index)));
+  pause.addEventListener("click", () => { paused = !paused; render(); });
+  mobile.addEventListener("change", render);
+  reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) paused = true; render(); });
+  hero.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") { hovering = true; render(); }
+  });
+  hero.addEventListener("pointerleave", () => { hovering = false; render(); });
+  hero.addEventListener("focusin", (event) => {
+    if (event.target.matches(":focus-visible")) { paused = true; render(); }
+  });
+  render();
+}
