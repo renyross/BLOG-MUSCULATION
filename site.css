@@ -5044,3 +5044,137 @@ footer :focus-visible {
     scroll-margin-top: calc(var(--header-mobile-height) + 18px);
   }
 }
+
+.logo {
+  display: inline-flex;
+  width: clamp(110px, 13.75vw, 161px);
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.comparison-hub-heading {
+  margin: 28px 0;
+}
+.comparison-hub-heading h1 {
+  margin-bottom: 8px;
+}
+.comparison-hub-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--soft);
+}
+.comparison-hub-feature > img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+}
+.comparison-hub-feature-copy {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 14px;
+  padding: clamp(22px, 4vw, 48px);
+}
+.comparison-hub-feature-copy > :is(h2, p) {
+  margin: 0;
+}
+.comparison-hub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.comparison-hub-latest {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.comparison-hub-latest > a {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.comparison-hub-latest img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.comparison-hub-latest strong {
+  padding: 14px;
+}
+.comparison-hub :is(.comparison-hub-latest > a, h3 > a):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.comparison-hub-list article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.comparison-hub-list article > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px;
+}
+.comparison-hub-list img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.comparison-hub-list h3 {
+  margin-bottom: 8px;
+}
+.comparison-hub-list .text-link {
+  margin-top: auto;
+  padding-top: 10px;
+}
+@media (max-width: 760px) {
+  .comparison-hub-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .comparison-hub-feature > img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .comparison-hub-latest {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.foot-intro .logo { padding: 8px 10px; background: var(--paper); }
+.method-portrait { width: clamp(96px, 11vw, 144px); object-position: center; }
+[data-static-menu] .mega-menu-results[hidden] { display: none !important; }
+[data-static-menu] .mega-menu-results:not([hidden]) { display: block; }
+.static-supplements { display: grid; gap: 5px; margin-inline-start: 10px; padding-inline-start: 6px; border-inline-start: 1px solid var(--line); }
+.static-supplements > div { display: flex; border-radius: 12px; }
+.static-supplements > div:has([aria-pressed="true"]) { background: var(--soft); font-weight: 650; }
+.complement-panel .static-supplements :is(button, a) { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; padding: 8px 6px; border: 0; background: transparent; color: inherit; font: inherit; font-size: .84rem; white-space: normal; text-align: left; cursor: pointer; }
+.static-supplements img { flex: none; width: 32px; height: 24px; border-radius: 4px; object-fit: cover; }
+.complement-panel .static-supplements a + button { flex: 0 0 34px; justify-content: center; font-size: 1.2rem; }
+.static-supplement-results .menu-tree-links { display: grid; gap: 4px; font-size: 1rem; }
+@media (max-width: 480px) { .header .logo { width: clamp(86px, 29.6vw, 126px); } }

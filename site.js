@@ -227,3 +227,52 @@ document.addEventListener("keydown", (event) => {
     menu.querySelector(":scope > summary").focus();
   }
 });
+
+for (const menu of document.querySelectorAll("[data-static-menu]")) {
+  const choices = [...menu.querySelectorAll(".mega-menu-choice > input")];
+  const panels = [...menu.querySelectorAll(".mega-menu-results")];
+  const families = [...menu.querySelectorAll("[data-supplement]")];
+  function showPanel() {
+    const active = choices.find((choice) => choice.checked)?.getAttribute("aria-controls");
+    panels.forEach((panel) => { panel.hidden = panel.id !== active; });
+  }
+  choices.forEach((choice) => choice.addEventListener("change", showPanel));
+  showPanel();
+
+  if (!families.length) continue;
+  const panel = panels[0];
+  const cards = [...panel.querySelectorAll(".mega-menu-card")];
+  const original = panel.querySelector(":scope > ul");
+  const title = panel.querySelector("h2");
+  const overview = panel.querySelector(".complement-all");
+  const results = document.createElement("div");
+  results.className = "static-supplement-results";
+  original.replaceWith(results);
+
+  function selectFamily(index) {
+    const card = cards[index];
+    if (!card) return;
+    const link = card.querySelector(".mega-menu-card-link");
+    title.textContent = link.textContent.trim();
+    overview.href = link.href;
+    const subcategories = card.querySelector(".menu-tree-links");
+    results.replaceChildren(subcategories ? subcategories.cloneNode(true) : link.cloneNode(true));
+    families.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    choices[0].checked = true;
+    showPanel();
+  }
+  families.forEach((button, index) => button.addEventListener("click", () => selectFamily(index)));
+  selectFamily(0);
+}
+
+for (const controls of document.querySelectorAll(".review-carousel-controls")) {
+  const track = controls.previousElementSibling;
+  if (!track?.matches(".review-grid")) continue;
+  const buttons = controls.querySelectorAll("button");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    const [first, second] = track.children;
+    if (!second) return;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    track.scrollBy({ left: (index ? 1 : -1) * step, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }));
+}
