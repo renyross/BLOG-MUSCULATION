@@ -5166,7 +5166,7 @@ footer :focus-visible {
   }
 }
 
-.foot-intro .logo { padding: 8px 10px; background: var(--paper); }
+.foot-intro .logo { padding: 8px 10px; }
 .method-portrait { width: clamp(96px, 11vw, 144px); object-position: center; }
 [data-static-menu] .mega-menu-results[hidden] { display: none !important; }
 [data-static-menu] .mega-menu-results:not([hidden]) { display: block; }
