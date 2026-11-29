@@ -182,9 +182,6 @@ for (const controls of document.querySelectorAll(".fitness-carousel-controls")) 
 const hero = document.querySelector(".home-front .hero");
 if (hero) {
   const images = [...hero.querySelectorAll(".hero-image")];
-  const controls = [...hero.querySelectorAll(".hero-carousel-controls button")];
-  const dots = controls.filter((button) => button.classList.contains("hero-carousel-dot"));
-  const pause = controls.at(-1);
   const mobile = matchMedia("(max-width: 760px)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let current = 0;
@@ -195,9 +192,6 @@ if (hero) {
   function render() {
     const visible = mobile.matches ? 0 : current;
     images.forEach((image, index) => image.toggleAttribute("data-active", index === visible));
-    dots.forEach((dot, index) => dot.setAttribute("aria-pressed", String(index === visible)));
-    pause.setAttribute("aria-label", paused ? "Reprendre le défilement" : "Mettre le défilement en pause");
-    pause.textContent = paused ? "▶" : "Ⅱ";
     clearTimeout(timer);
     if (!mobile.matches && !paused && !hovering) {
       timer = setTimeout(() => {
@@ -207,16 +201,6 @@ if (hero) {
     }
   }
 
-  function select(index) {
-    paused = true;
-    current = (index + images.length) % images.length;
-    render();
-  }
-
-  controls[0].addEventListener("click", () => select(current - 1));
-  controls.at(-2).addEventListener("click", () => select(current + 1));
-  dots.forEach((dot, index) => dot.addEventListener("click", () => select(index)));
-  pause.addEventListener("click", () => { paused = !paused; render(); });
   mobile.addEventListener("change", render);
   reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) paused = true; render(); });
   hero.addEventListener("pointerenter", (event) => {
@@ -228,3 +212,18 @@ if (hero) {
   });
   render();
 }
+
+const megaMenus = document.querySelectorAll(".complement-menu");
+document.addEventListener("pointerdown", (event) => {
+  for (const menu of megaMenus) {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const menu = event.target.closest(".complement-menu[open]");
+  if (menu) {
+    menu.open = false;
+    menu.querySelector(":scope > summary").focus();
+  }
+});
