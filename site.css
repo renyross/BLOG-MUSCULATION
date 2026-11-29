@@ -5047,7 +5047,7 @@ footer :focus-visible {
 
 .logo {
   display: inline-flex;
-  width: clamp(110px, 13.75vw, 161px);
+  width: clamp(119px, 14.85vw, 174px);
   min-width: 0;
   max-width: 100%;
   border-radius: 8px;
@@ -5177,4 +5177,4 @@ footer :focus-visible {
 .static-supplements img { flex: none; width: 32px; height: 24px; border-radius: 4px; object-fit: cover; }
 .complement-panel .static-supplements a + button { flex: 0 0 34px; justify-content: center; font-size: 1.2rem; }
 .static-supplement-results .menu-tree-links { display: grid; gap: 4px; font-size: 1rem; }
-@media (max-width: 480px) { .header .logo { width: clamp(86px, 29.6vw, 126px); } }
+@media (max-width: 480px) { .header .logo { width: clamp(93px, 32vw, 136px); } }
