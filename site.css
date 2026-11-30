@@ -4,7 +4,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url(/BLOG-MUSCULATION/fonts/outfit-latin-ext.woff2) format("woff2");
+  src: url(./fonts/outfit-latin-ext.woff2) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* latin */
@@ -13,7 +13,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url(/BLOG-MUSCULATION/fonts/outfit-latin.woff2) format("woff2");
+  src: url(./fonts/outfit-latin.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
@@ -234,7 +234,7 @@ select:focus,
   width: 43px;
   aspect-ratio: 53 / 67;
   border-radius: 4px;
-  background: #fff url("/BLOG-MUSCULATION/images/logo-reference.png") no-repeat 13.65% 78.46% / 611.32% auto;
+  background: #fff url("./images/logo-reference.png") no-repeat 13.65% 78.46% / 611.32% auto;
 }
 .header .mark {
   mix-blend-mode: multiply;
@@ -4049,6 +4049,52 @@ footer :focus-visible {
   overflow-wrap: anywhere;
   white-space: normal;
 }
+.menu-tree-links:has(> li > a > .menu-tree-thumbnail) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  gap: 10px;
+  padding-top: 8px;
+}
+:is(.desktop, .mobile) .menu-tree-links a:has(> .menu-tree-thumbnail) {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f1efe8;
+  color: var(--forest);
+  font-size: .9rem;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.menu-tree-thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.menu-tree-card-icon {
+  position: absolute;
+  top: calc((100cqi * 2 / 3) - 26px);
+  left: 10px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+}
+.menu-tree-links > li:has(> a > .menu-tree-thumbnail) {
+  container-type: inline-size;
+}
+.menu-tree-card-icon + span {
+  padding: 13px 10px 11px;
+}
 .menu-tree-links a:hover {
   text-decoration: underline;
 }
@@ -5166,7 +5212,14 @@ footer :focus-visible {
   }
 }
 
-.foot-intro .logo { padding: 8px 10px; }
+.foot-intro .logo {
+  padding: 8px 10px;
+  background: url("./images/logo-nutri-matos-transparent.webp") center / 100% 100% no-repeat content-box;
+}
+.foot-intro .logo img {
+  filter: brightness(0) invert(1);
+  clip-path: inset(0 0 0 22%);
+}
 .method-portrait { width: clamp(96px, 11vw, 144px); object-position: center; }
 [data-static-menu] .mega-menu-results[hidden] { display: none !important; }
 [data-static-menu] .mega-menu-results:not([hidden]) { display: block; }
