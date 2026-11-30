@@ -5298,3 +5298,21 @@ th small {
 .complement-panel .static-supplements a + button { flex: 0 0 34px; justify-content: center; font-size: calc(1.2rem * var(--text-scale)); }
 .static-supplement-results .menu-tree-links { display: grid; gap: 4px; font-size: calc(1rem * var(--text-scale)); }
 @media (max-width: 480px) { .header .logo { width: clamp(108px, 37vw, 158px); } }
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .home-front .training-image {
+      overflow: hidden;
+    }
+    .home-front .training-image img {
+      animation: home-training-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes home-training-parallax {
+  from { transform: translateY(3%) scale(1.09); }
+  to { transform: translateY(-3%) scale(1.09); }
+}
