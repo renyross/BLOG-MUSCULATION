@@ -1371,13 +1371,17 @@ th small {
 }
 .foot-brand .logo {
   width: min(100%, 230px);
-  padding: 12px;
-  border-radius: 8px;
-  background: #fffaf0;
+  border-radius: 0;
+  background: url("./images/logo-nutri-matos-transparent.webp") center / 100% 100% no-repeat;
+}
+.foot-brand .logo img {
+  filter: brightness(0) invert(1);
+  clip-path: inset(0 0 0 22%);
 }
 .foot-brand p {
   max-width: 28ch;
   margin: 18px 0 0;
+  color: #fff;
   font-size: clamp(1.35rem, 2.5vw, 2.2rem);
   font-weight: 580;
   line-height: 1.17;
