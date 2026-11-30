@@ -37,6 +37,7 @@
   --photo-wash: #edf4e2;
   --green: #166534;
   --error: #9a3330;
+  --text-scale: 0.8;
 }
 * {
   box-sizing: border-box;
@@ -46,6 +47,7 @@ html {
   scroll-padding-top: calc(var(--header-primary-height) + var(--header-nav-height) + 12px);
 }
 body {
+  font-size: calc(1rem * var(--text-scale));
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -87,14 +89,14 @@ h3 {
   line-height: 1.05;
 }
 h1 {
-  font-size: clamp(1.85rem, 4.2vw, 3rem);
+  font-size: calc(clamp(1.85rem, 4.2vw, 3rem) * var(--text-scale));
   letter-spacing: -0.012em;
 }
 h2 {
-  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-size: calc(clamp(1.35rem, 2.2vw, 2rem) * var(--text-scale));
 }
 h3 {
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--text-scale));
 }
 p {
   margin: 0.7em 0;
@@ -197,7 +199,7 @@ select:focus,
   flex: none;
   align-items: center;
   gap: 9px;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--text-scale));
   white-space: nowrap;
 }
 .header-newsletter svg {
@@ -234,7 +236,7 @@ select:focus,
 }
 .logo-name {
   display: block;
-  font-size: 11.6cqi;
+  font-size: calc(11.6cqi * var(--text-scale));
   font-weight: 750;
   letter-spacing: -0.055em;
   line-height: 1;
@@ -246,7 +248,7 @@ select:focus,
 .logo-tagline {
   display: block;
   margin-top: 1.6cqi;
-  font-size: 3.1cqi;
+  font-size: calc(3.1cqi * var(--text-scale));
   font-weight: 600;
   line-height: 1.2;
 }
@@ -292,7 +294,7 @@ select:focus,
 }
 .desktop {
   gap: clamp(11px, 1.7vw, 25px);
-  font-size: clamp(.86rem, 1.05vw, 1rem);
+  font-size: calc(clamp(.86rem, 1.05vw, 1rem) * var(--text-scale));
   font-weight: 650;
 }
 .desktop a {
@@ -341,7 +343,7 @@ select:focus,
   padding: 10px 16px;
   border-radius: 8px;
   font-weight: 650;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--text-scale));
   white-space: nowrap;
   transition:
     background 0.18s,
@@ -440,7 +442,7 @@ button:disabled {
   border-radius: 2px;
   background: var(--accent);
   color: var(--forest);
-  font-size: .78rem;
+  font-size: calc(.78rem * var(--text-scale));
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -448,7 +450,7 @@ button:disabled {
 .home-front .hero h1 {
   max-width: 13.5ch;
   color: var(--paper);
-  font-size: clamp(2.15rem, 3.5vw, 3.45rem);
+  font-size: calc(clamp(2.15rem, 3.5vw, 3.45rem) * var(--text-scale));
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -.025em;
@@ -465,7 +467,7 @@ button:disabled {
   max-width: 46ch;
   margin: 18px 0 26px;
   color: rgba(255, 255, 255, 0.88);
-  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  font-size: calc(clamp(1rem, 1.25vw, 1.12rem) * var(--text-scale));
   line-height: 1.5;
 }
 .home-hero-actions,
@@ -481,7 +483,7 @@ button:disabled {
   align-items: center;
   gap: 12px;
   color: var(--paper);
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--text-scale));
   font-weight: 500;
 }
 .hero-link-circle {
@@ -518,7 +520,7 @@ button:disabled {
   margin: 22px 0 0;
   padding: 0;
   color: #e4efe7;
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
   list-style: none;
 }
 .hero-method li {
@@ -586,7 +588,7 @@ button:disabled {
   border-radius: 4px;
   background: var(--forest);
   color: #fff;
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--text-scale));
 }
 .comparison-pick-body {
   display: flex;
@@ -595,7 +597,7 @@ button:disabled {
   padding: clamp(13px, 2vw, 21px);
 }
 .comparison-pick-body h3 {
-  font-size: clamp(1.02rem, 1.55vw, 1.32rem);
+  font-size: calc(clamp(1.02rem, 1.55vw, 1.32rem) * var(--text-scale));
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -714,7 +716,7 @@ button:disabled {
   border-radius: 999px;
   background: var(--forest);
   color: var(--accent);
-  font-size: .72rem;
+  font-size: calc(.72rem * var(--text-scale));
   font-weight: 650;
 }
 .review-badge-score {
@@ -723,7 +725,7 @@ button:disabled {
   height: 42px;
   padding: 0;
   place-items: center;
-  font-size: .95rem;
+  font-size: calc(.95rem * var(--text-scale));
 }
 .review-favorite {
   position: absolute;
@@ -760,14 +762,14 @@ button:disabled {
   border-radius: 5px;
   background: var(--soft);
   color: var(--accent-ink);
-  font-size: .72rem;
+  font-size: calc(.72rem * var(--text-scale));
   font-weight: 600;
 }
 .review-copy {
   padding-inline: 12px;
 }
 .review-copy h3 {
-  font-size: clamp(.96rem, 1.4vw, 1.12rem);
+  font-size: calc(clamp(.96rem, 1.4vw, 1.12rem) * var(--text-scale));
   font-weight: 650;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -799,7 +801,7 @@ button:disabled {
   gap: 5px;
   margin-top: 6px;
   color: var(--accent-ink);
-  font-size: .83rem;
+  font-size: calc(.83rem * var(--text-scale));
   font-weight: 650;
 }
 .review-card-facts {
@@ -811,7 +813,7 @@ button:disabled {
   padding: 12px 12px 0;
 }
 .review-card-facts strong {
-  font-size: 1.16rem;
+  font-size: calc(1.16rem * var(--text-scale));
 }
 .review-card-facts small {
   display: block;
@@ -833,7 +835,7 @@ button:disabled {
   margin-top: 28px;
 }
 .home-categories h2 {
-  font-size: clamp(1.22rem, 2.25vw, 1.57rem);
+  font-size: calc(clamp(1.22rem, 2.25vw, 1.57rem) * var(--text-scale));
 }
 .program-panel {
   display: flex;
@@ -856,7 +858,7 @@ button:disabled {
 }
 .eyebrow {
   color: var(--accent-ink);
-  font-size: 0.72rem;
+  font-size: calc(0.72rem * var(--text-scale));
   letter-spacing: 0.13em;
   font-weight: 700;
   display: flex;
@@ -895,7 +897,7 @@ button:disabled {
   text-transform: none;
 }
 .catalog-section-heading h2 {
-  font-size: clamp(1.35rem, 2.4vw, 2.05rem);
+  font-size: calc(clamp(1.35rem, 2.4vw, 2.05rem) * var(--text-scale));
 }
 .objective-grid {
   display: grid;
@@ -934,12 +936,12 @@ button:disabled {
   padding: clamp(14px, 2vw, 22px);
 }
 .objective-copy h3 {
-  font-size: clamp(1.08rem, 1.7vw, 1.4rem);
+  font-size: calc(clamp(1.08rem, 1.7vw, 1.4rem) * var(--text-scale));
 }
 .objective-copy p {
   margin: 0;
   color: #e4efe7;
-  font-size: .92rem;
+  font-size: calc(.92rem * var(--text-scale));
 }
 .objective-action {
   display: flex;
@@ -950,7 +952,7 @@ button:disabled {
   padding-top: 10px;
   border-top: 1px solid #ffffff45;
   color: var(--accent);
-  font-size: .86rem;
+  font-size: calc(.86rem * var(--text-scale));
   font-weight: 650;
 }
 .objective-action svg {
@@ -1094,16 +1096,16 @@ button:disabled {
   border-radius: 5px;
   background: var(--soft);
   color: var(--accent-ink);
-  font-size: 0.71rem;
+  font-size: calc(0.71rem * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.025em;
 }
 .card :is(h2, h3) {
   margin-top: 10px;
-  font-size: 1.12rem;
+  font-size: calc(1.12rem * var(--text-scale));
 }
 .card p {
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--text-scale));
   margin-bottom: 13px;
 }
 .text-link {
@@ -1111,7 +1113,7 @@ button:disabled {
   align-items: center;
   gap: 7px;
   color: var(--accent-ink);
-  font-size: 0.89rem;
+  font-size: calc(0.89rem * var(--text-scale));
   font-weight: 700;
 }
 .text-link:hover {
@@ -1146,19 +1148,19 @@ button:disabled {
 }
 .essential-guide span {
   color: var(--accent-ink);
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--text-scale));
   font-weight: 650;
 }
 .essential-guide h3 {
   margin-top: 6px;
-  font-size: clamp(1.08rem, 1.8vw, 1.48rem);
+  font-size: calc(clamp(1.08rem, 1.8vw, 1.48rem) * var(--text-scale));
   font-weight: 600;
   line-height: 1.16;
   text-transform: none;
 }
 .essential-guide p {
   margin-bottom: 0;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--text-scale));
 }
 .essential-guide a:hover h3 {
   text-decoration: underline;
@@ -1186,7 +1188,7 @@ button:disabled {
   align-items: center;
   gap: 12px;
   padding: 14px;
-  font-size: 0.87rem;
+  font-size: calc(0.87rem * var(--text-scale));
 }
 .filters > span {
   margin-left: auto;
@@ -1202,7 +1204,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--text-scale));
 }
 thead {
   background: #edf2e7;
@@ -1241,7 +1243,7 @@ th small {
   flex-wrap: wrap;
   padding: 21px 0;
   margin: 30px 0;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--text-scale));
   font-weight: 650;
 }
 .editorial-links a {
@@ -1289,11 +1291,11 @@ th small {
   line-height: 1.08;
 }
 .newsletter-cover > span:first-of-type {
-  font-size: 1.52rem;
+  font-size: calc(1.52rem * var(--text-scale));
   font-weight: 620;
 }
 .newsletter-intro h2 {
-  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-size: calc(clamp(1.45rem, 2.8vw, 2.15rem) * var(--text-scale));
   font-weight: 570;
   text-transform: none;
 }
@@ -1302,7 +1304,7 @@ th small {
 }
 .newsletter-signup h3 {
   margin: 16px 0 10px;
-  font-size: 0.97rem;
+  font-size: calc(0.97rem * var(--text-scale));
   text-transform: none;
 }
 .newsletter-signup .public-form > button,
@@ -1335,7 +1337,7 @@ th small {
   align-items: center;
   gap: 7px;
   color: var(--accent-ink);
-  font-size: 0.83rem;
+  font-size: calc(0.83rem * var(--text-scale));
 }
 .newsletter-resources a:hover {
   text-decoration: underline;
@@ -1345,7 +1347,7 @@ th small {
   display: grid;
   gap: 8px;
   align-content: start;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--text-scale));
 }
 .public-form > label:not(.check),
 .search-form label {
@@ -1398,7 +1400,7 @@ th small {
   max-width: 28ch;
   margin: 18px 0 0;
   color: #fff;
-  font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+  font-size: calc(clamp(1.35rem, 2.5vw, 2.2rem) * var(--text-scale));
   font-weight: 580;
   line-height: 1.17;
 }
@@ -1452,7 +1454,7 @@ th small {
 .foot-grid h2 {
   margin: 0 0 12px;
   color: var(--accent);
-  font-size: 1.06rem;
+  font-size: calc(1.06rem * var(--text-scale));
   font-weight: 700;
   line-height: 1.3;
 }
@@ -1461,7 +1463,7 @@ th small {
   width: fit-content;
   padding-block: 6px;
   color: #e3ede7;
-  font-size: 0.94rem;
+  font-size: calc(0.94rem * var(--text-scale));
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -1490,7 +1492,7 @@ th small {
   gap: 12px 28px;
   align-items: center;
   padding-block: 20px;
-  font-size: 0.83rem;
+  font-size: calc(0.83rem * var(--text-scale));
   line-height: 1.55;
 }
 .foot-note p {
@@ -1543,7 +1545,7 @@ th small {
   gap: 6px;
   flex-wrap: wrap;
   color: var(--muted);
-  font-size: 0.83rem;
+  font-size: calc(0.83rem * var(--text-scale));
   margin-bottom: 23px;
 }
 .crumb > span {
@@ -1555,7 +1557,7 @@ th small {
   text-decoration: underline;
 }
 .lede {
-  font-size: 1.16rem;
+  font-size: calc(1.16rem * var(--text-scale));
   max-width: 760px;
   margin: 14px 0 26px;
 }
@@ -1592,7 +1594,7 @@ th small {
   gap: 8px 16px;
   flex-wrap: wrap;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--text-scale));
   margin-bottom: 17px;
 }
 .byline span {
@@ -1737,12 +1739,12 @@ th small {
   .home-front .hero-kicker {
     margin-bottom: 16px;
     padding: 6px 9px;
-    font-size: .68rem;
+    font-size: calc(.68rem * var(--text-scale));
     letter-spacing: .055em;
   }
   .home-front .hero h1 {
     max-width: 15ch;
-    font-size: clamp(2.15rem, 7.8vw, 3.8rem);
+    font-size: calc(clamp(2.15rem, 7.8vw, 3.8rem) * var(--text-scale));
     text-wrap: balance;
   }
   .home-front .hero p {
@@ -1805,7 +1807,7 @@ th small {
     padding: 12px;
   }
   .card :is(h2, h3) {
-    font-size: 0.93rem;
+    font-size: calc(0.93rem * var(--text-scale));
   }
   .newsletter-panel {
     grid-template-columns: minmax(0, 1fr);
@@ -1855,11 +1857,11 @@ th small {
     gap: 8px;
   }
   .header .logo {
-    font-size: 1.1rem;
+    font-size: calc(1.1rem * var(--text-scale));
     gap: 6px;
   }
   .header .logo small {
-    font-size: .6rem;
+    font-size: calc(.6rem * var(--text-scale));
   }
   .header .mark {
     width: 31px;
@@ -1905,7 +1907,7 @@ th small {
   background: var(--soft);
 }
 .home-resources h2 {
-  font-size: clamp(1.4rem, 2.16vw, 1.89rem);
+  font-size: calc(clamp(1.4rem, 2.16vw, 1.89rem) * var(--text-scale));
 }
 .home-resources .home-article-links {
   margin-bottom: 0;
@@ -1956,7 +1958,7 @@ th small {
 .home-front .training-title h2 {
   max-width: 14ch;
   color: var(--paper);
-  font-size: clamp(1.65rem, 3vw, 2.8rem);
+  font-size: calc(clamp(1.65rem, 3vw, 2.8rem) * var(--text-scale));
   font-weight: 700;
   line-height: 1.06;
 }
@@ -1977,7 +1979,7 @@ th small {
 .training-access {
   margin: 9px 0 0;
   color: #dbe9df;
-  font-size: .87rem;
+  font-size: calc(.87rem * var(--text-scale));
 }
 .training-benefits {
   display: grid;
@@ -1995,7 +1997,7 @@ th small {
   border-radius: 10px;
   background: #f1f5e9;
   color: var(--muted);
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
   line-height: 1.45;
 }
 .training-benefits svg {
@@ -2034,7 +2036,7 @@ th small {
 }
 .catalog-section-heading .promo-note {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--text-scale));
 }
 .promo-grid {
   display: grid;
@@ -2068,11 +2070,11 @@ th small {
 }
 .promo-brand {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--text-scale));
   font-weight: 620;
 }
 .promo-card h3 {
-  font-size: clamp(0.9rem, 1.35vw, 1.1rem);
+  font-size: calc(clamp(0.9rem, 1.35vw, 1.1rem) * var(--text-scale));
   font-weight: 620;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -2093,17 +2095,17 @@ th small {
 }
 .promo-card-bottom strong {
   color: var(--ink);
-  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+  font-size: calc(clamp(1.2rem, 2.1vw, 1.65rem) * var(--text-scale));
 }
 .promo-card-bottom small {
   display: block;
-  font-size: 0.74rem;
+  font-size: calc(0.74rem * var(--text-scale));
 }
 .promo-card-bottom .button {
   min-height: 35px;
   padding: 6px 9px;
   background: var(--forest);
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--text-scale));
 }
 .promo-card-bottom .button:hover {
   background: var(--forest-hover);
@@ -2141,7 +2143,7 @@ th small {
   background: #fff;
 }
 .amazon-card h3 {
-  font-size: 0.93rem;
+  font-size: calc(0.93rem * var(--text-scale));
   overflow-wrap: anywhere;
 }
 .amazon-card p {
@@ -2149,14 +2151,14 @@ th small {
   padding-top: 10px;
   color: var(--ink);
   font-weight: 700;
-  font-size: 1.12rem;
+  font-size: calc(1.12rem * var(--text-scale));
 }
 .amazon-card .text-link {
   margin-top: auto;
 }
 .amazon-card small {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: calc(0.72rem * var(--text-scale));
   font-weight: 500;
 }
 .promo-section-heading {
@@ -2165,13 +2167,13 @@ th small {
 .promo-subtitle {
   margin: 6px 0 0;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: calc(1rem * var(--text-scale));
   font-weight: 500;
 }
 .catalog-section-heading .promo-note {
   max-width: 48ch;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--text-scale));
   line-height: 1.4;
 }
 .amazon-promo-grid {
@@ -2214,19 +2216,19 @@ th small {
   border-radius: 4px;
   background: var(--soft);
   color: var(--accent-ink);
-  font-size: 0.72rem;
+  font-size: calc(0.72rem * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.03em;
 }
 .amazon-promo-brand {
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: calc(0.74rem * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 .amazon-promo-header h3 {
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--text-scale));
   font-weight: 650;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -2251,7 +2253,7 @@ th small {
 .amazon-promo-price {
   margin: 0;
   color: var(--forest);
-  font-size: 1.22rem;
+  font-size: calc(1.22rem * var(--text-scale));
   font-weight: 700;
   line-height: 1.15;
 }
@@ -2271,17 +2273,17 @@ th small {
   justify-content: center;
   gap: 6px;
   color: #fff;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--text-scale));
 }
 @container promo-card (inline-size < 180px) {
   .amazon-promo-card {
     padding: 12px;
   }
   .amazon-promo-header h3 {
-    font-size: 0.84rem;
+    font-size: calc(0.84rem * var(--text-scale));
   }
   .amazon-promo-price {
-    font-size: 1.08rem;
+    font-size: calc(1.08rem * var(--text-scale));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2332,12 +2334,12 @@ th small {
   color: var(--accent);
 }
 .selection-link strong {
-  font-size: 1.18rem;
+  font-size: calc(1.18rem * var(--text-scale));
   line-height: 1.25;
 }
 .selection-link small {
   color: #e4ebdf;
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--text-scale));
 }
 .selection-link span {
   display: flex;
@@ -2404,16 +2406,16 @@ th small {
   display: block;
   margin-bottom: 6px;
   color: var(--accent-ink);
-  font-size: 1.9rem;
+  font-size: calc(1.9rem * var(--text-scale));
   line-height: 1;
   content: counter(method);
 }
 .method-steps h3 {
-  font-size: 1.06rem;
+  font-size: calc(1.06rem * var(--text-scale));
   line-height: 1.15;
 }
 .method-steps p {
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--text-scale));
 }
 .method-action {
   width: min(100%, 248px);
@@ -2441,7 +2443,7 @@ th small {
 }
 .home-faq summary::after {
   color: var(--accent-ink);
-  font-size: 1.18rem;
+  font-size: calc(1.18rem * var(--text-scale));
   line-height: 1;
   content: "+";
 }
@@ -2500,18 +2502,18 @@ th small {
 }
 .inspiration-card span {
   color: var(--accent-ink);
-  font-size: 0.83rem;
+  font-size: calc(0.83rem * var(--text-scale));
   font-weight: 650;
 }
 .inspiration-card h3 {
   margin-top: 5px;
-  font-size: clamp(1.03rem, 1.8vw, 1.48rem);
+  font-size: calc(clamp(1.03rem, 1.8vw, 1.48rem) * var(--text-scale));
   font-weight: 600;
   line-height: 1.14;
   text-transform: none;
 }
 .inspiration-card:first-child h3 {
-  font-size: clamp(1.24rem, 2.25vw, 1.8rem);
+  font-size: calc(clamp(1.24rem, 2.25vw, 1.8rem) * var(--text-scale));
 }
 .inspiration-card p {
   margin-bottom: 0;
@@ -2560,7 +2562,7 @@ th small {
   border-radius: 50%;
   background: var(--forest);
   color: var(--paper);
-  font-size: .8rem;
+  font-size: calc(.8rem * var(--text-scale));
   font-weight: 650;
 }
 .quick-reads-avatar::before {
@@ -2568,7 +2570,7 @@ th small {
 }
 .quick-reads-intro p {
   margin: 0;
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
 }
 .quick-reads-intro .button {
   gap: 8px;
@@ -2634,7 +2636,7 @@ th small {
   color: var(--forest);
 }
 .quick-read-title {
-  font-size: clamp(0.84rem, 1.3vw, 1.04rem);
+  font-size: calc(clamp(0.84rem, 1.3vw, 1.04rem) * var(--text-scale));
   font-weight: 620;
   line-height: 1.22;
 }
@@ -2729,7 +2731,7 @@ th small {
   padding: clamp(15px, 2vw, 24px);
   background: #fbfaf7;
   color: var(--forest);
-  font-size: 1rem;
+  font-size: calc(1rem * var(--text-scale));
   letter-spacing: normal;
   line-height: 1.4;
   text-transform: none;
@@ -2749,7 +2751,7 @@ th small {
   display: block;
   margin-bottom: 8px;
   color: var(--muted);
-  font-size: .8rem;
+  font-size: calc(.8rem * var(--text-scale));
   font-weight: 500;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -2770,7 +2772,7 @@ th small {
   border-radius: 12px;
   background: transparent;
   color: inherit;
-  font-size: .94rem;
+  font-size: calc(.94rem * var(--text-scale));
   text-align: left;
 }
 .complement-criteria button:hover,
@@ -2781,7 +2783,7 @@ th small {
   font-weight: 650;
 }
 .complement-panel h2 {
-  font-size: 1.26rem;
+  font-size: calc(1.26rem * var(--text-scale));
   font-weight: 650;
   line-height: 1.2;
   text-transform: none;
@@ -2850,11 +2852,11 @@ th small {
 .complement-card-copy > span,
 .complement-guide p {
   color: var(--muted);
-  font-size: .82rem;
+  font-size: calc(.82rem * var(--text-scale));
 }
 .complement-card-copy strong {
   color: var(--forest);
-  font-size: .95rem;
+  font-size: calc(.95rem * var(--text-scale));
   font-weight: 650;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -2867,7 +2869,7 @@ th small {
   align-items: center;
   gap: 5px;
   color: var(--accent-ink);
-  font-size: .84rem;
+  font-size: calc(.84rem * var(--text-scale));
   font-weight: 650;
 }
 .complement-all:hover {
@@ -3110,7 +3112,7 @@ th small {
   align-items: end;
   gap: 6px;
   min-width: 0;
-  font-size: .82rem;
+  font-size: calc(.82rem * var(--text-scale));
   font-weight: 600;
   line-height: 1.25;
 }
@@ -3175,7 +3177,7 @@ th small {
   display: grid;
   gap: 5px;
   color: var(--ink);
-  font-size: .92rem;
+  font-size: calc(.92rem * var(--text-scale));
   font-weight: 600;
 }
 .product-filters select {
@@ -3245,7 +3247,7 @@ th small {
   padding: 13px;
 }
 .product-catalog-copy h3 {
-  font-size: 1rem;
+  font-size: calc(1rem * var(--text-scale));
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -3313,7 +3315,7 @@ th small {
   border-radius: 6px;
   background: var(--forest);
   color: var(--paper);
-  font-size: .82rem;
+  font-size: calc(.82rem * var(--text-scale));
   font-weight: 650;
 }
 .program-source-link {
@@ -3333,7 +3335,7 @@ th small {
   padding: clamp(18px, 3vw, 34px);
 }
 .training-catalog-intro h2 {
-  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-size: calc(clamp(1.3rem, 2.2vw, 1.8rem) * var(--text-scale));
 }
 .training-catalog-intro p {
   color: #e3efe7;
@@ -3364,13 +3366,13 @@ th small {
 .program-card-copy h4 {
   margin: 0;
   color: var(--forest);
-  font-size: 1rem;
+  font-size: calc(1rem * var(--text-scale));
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 .program-card-copy p {
   margin: 0;
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
 }
 .program-goals {
   display: flex;
@@ -3385,7 +3387,7 @@ th small {
   border-radius: 6px;
   background: var(--soft);
   color: var(--forest);
-  font-size: .76rem;
+  font-size: calc(.76rem * var(--text-scale));
 }
 
 .catalog-sidebar {
@@ -3432,7 +3434,7 @@ th small {
   gap: 7px;
   padding: 0;
   margin-bottom: 12px;
-  font-size: 1.02rem;
+  font-size: calc(1.02rem * var(--text-scale));
   font-weight: 650;
   color: var(--ink);
 }
@@ -3481,7 +3483,7 @@ th small {
 }
 .catalog-filter-panel p {
   margin: 8px 0 0;
-  font-size: .87rem;
+  font-size: calc(.87rem * var(--text-scale));
 }
 .catalog-filter-panel select {
   width: 100%;
@@ -3557,7 +3559,7 @@ th small {
   gap: 6px;
   margin-top: 9px;
   color: #00664e;
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
   font-weight: 650;
 }
 .catalog-price-link > span:first-child {
@@ -3636,14 +3638,14 @@ th small {
 }
 .recipe-card-copy h2 {
   color: var(--forest);
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-size: calc(clamp(1.2rem, 1.8vw, 1.5rem) * var(--text-scale));
   line-height: 1.2;
 }
 .recipe-card-copy p {
   margin: 0;
 }
 .recipe-card-date {
-  font-size: .84rem;
+  font-size: calc(.84rem * var(--text-scale));
 }
 .recipe-card-action {
   display: flex;
@@ -3653,7 +3655,7 @@ th small {
   margin-top: 6px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
 }
 .recipe-card-link:hover .recipe-card-action {
   text-decoration: underline;
@@ -3679,7 +3681,7 @@ th small {
   border-radius: 5px;
   background: var(--soft);
   color: var(--accent-ink);
-  font-size: .7rem;
+  font-size: calc(.7rem * var(--text-scale));
   white-space: nowrap;
 }
 
@@ -3706,7 +3708,7 @@ th small {
   border-radius: 999px;
   background: var(--soft);
   color: var(--forest);
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--text-scale));
   font-weight: 600;
 }
 .tools-grid {
@@ -3745,7 +3747,7 @@ th small {
   border-radius: 6px;
   background: var(--soft);
   color: var(--accent-ink);
-  font-size: 0.74rem;
+  font-size: calc(0.74rem * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -3759,12 +3761,12 @@ th small {
   color: var(--forest);
 }
 .tool-card h2 {
-  font-size: 1.15rem;
+  font-size: calc(1.15rem * var(--text-scale));
   line-height: 1.2;
 }
 .tool-card p {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: calc(0.94rem * var(--text-scale));
   line-height: 1.5;
 }
 .tool-card > footer {
@@ -3777,7 +3779,7 @@ th small {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--text-scale));
   font-weight: 700;
 }
 .tool-card a.card-link::after {
@@ -3810,7 +3812,7 @@ th small {
 }
 .tools-barometer h2 {
   color: var(--paper);
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-size: calc(clamp(1.2rem, 2vw, 1.55rem) * var(--text-scale));
 }
 .tools-barometer p {
   max-width: 60ch;
@@ -3832,12 +3834,12 @@ th small {
   background: var(--paper);
 }
 .tools-pillar h2 {
-  font-size: 1.08rem;
+  font-size: calc(1.08rem * var(--text-scale));
   color: var(--forest);
 }
 .tools-pillar p {
   margin: 0;
-  font-size: 0.93rem;
+  font-size: calc(0.93rem * var(--text-scale));
 }
 .tools-editorial {
   max-width: 780px;
@@ -3872,7 +3874,7 @@ th small {
   margin-bottom: 18px;
 }
 .tool-form h2 {
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * var(--text-scale));
   color: var(--forest);
 }
 .tool-fields-grid {
@@ -3886,14 +3888,14 @@ th small {
   gap: 6px;
 }
 .tool-field label {
-  font-size: 0.92rem;
+  font-size: calc(0.92rem * var(--text-scale));
   font-weight: 650;
   color: var(--ink);
 }
 .tool-field input,
 .tool-field select {
   font: inherit;
-  font-size: max(1rem, 1em);
+  font-size: max(calc(1rem * var(--text-scale)), 1em);
   min-height: 48px;
   padding: 10px 12px;
 }
@@ -3911,7 +3913,7 @@ th small {
 }
 .tool-fieldset legend {
   padding-inline: 6px;
-  font-size: 0.94rem;
+  font-size: calc(0.94rem * var(--text-scale));
   font-weight: 650;
   color: var(--ink);
 }
@@ -3964,7 +3966,7 @@ th small {
   color: var(--ink);
 }
 .tool-result-value {
-  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-size: calc(clamp(1.3rem, 2.4vw, 1.8rem) * var(--text-scale));
   font-weight: 750;
   color: var(--forest);
 }
@@ -3984,11 +3986,11 @@ th small {
   background: var(--paper);
 }
 .macro-breakdown strong {
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * var(--text-scale));
   color: var(--forest);
 }
 .macro-breakdown span {
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--text-scale));
   color: var(--muted);
 }
 .rm-table-wrap {
@@ -4006,7 +4008,7 @@ th small {
   padding: 9px 12px;
   border-bottom: 1px solid var(--line);
   text-align: left;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--text-scale));
 }
 .rm-table th {
   color: var(--forest);
@@ -4014,7 +4016,7 @@ th small {
 }
 .tool-disclaimer {
   margin: 0 0 14px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--text-scale));
 }
 @media (prefers-reduced-motion: reduce) {
   .tool-card:has(a.card-link:hover) {
@@ -4058,7 +4060,7 @@ th small {
   min-height: 41px;
   padding: 8px 10px;
   border-radius: 12px;
-  font-size: .94rem;
+  font-size: calc(.94rem * var(--text-scale));
   font-weight: 500;
 }
 .mega-menu-choice:hover > span,
@@ -4111,7 +4113,7 @@ th small {
   border-top: 1px solid var(--line);
   border-radius: 0;
   cursor: pointer;
-  font-size: .82rem;
+  font-size: calc(.82rem * var(--text-scale));
   font-weight: 650;
   list-style: none;
 }
@@ -4125,7 +4127,7 @@ th small {
   margin: 0;
   padding: 0 9px 8px;
   color: var(--muted);
-  font-size: .82rem;
+  font-size: calc(.82rem * var(--text-scale));
   list-style: none;
 }
 .desktop .menu-tree-links a,
@@ -4152,7 +4154,7 @@ th small {
   border-radius: 14px;
   background: #f1efe8;
   color: var(--forest);
-  font-size: .9rem;
+  font-size: calc(.9rem * var(--text-scale));
   font-weight: 750;
   line-height: 1.15;
 }
@@ -4209,13 +4211,13 @@ th small {
   box-shadow: 0 10px 24px #073c2e29;
 }
 .guide-download-cover span {
-  font-size: .78rem;
+  font-size: calc(.78rem * var(--text-scale));
   font-weight: 650;
   letter-spacing: .08em;
 }
 .guide-download-cover strong {
   margin-block: 14px;
-  font-size: clamp(1.15rem, 2.4vw, 2.05rem);
+  font-size: calc(clamp(1.15rem, 2.4vw, 2.05rem) * var(--text-scale));
   line-height: 1.05;
 }
 .guide-download-cover em,
@@ -4247,7 +4249,7 @@ th small {
   margin-top: -9px;
 }
 .guide-download-note {
-  font-size: .85rem;
+  font-size: calc(.85rem * var(--text-scale));
 }
 .guide-download-note a {
   text-decoration: underline;
@@ -4270,7 +4272,7 @@ th small {
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
   color: var(--forest);
-  font-size: .9rem;
+  font-size: calc(.9rem * var(--text-scale));
   font-weight: 650;
 }
 .review-detail-nav a,
@@ -4306,12 +4308,12 @@ th small {
   align-items: baseline;
   gap: 6px 12px;
   color: var(--muted);
-  font-size: .83rem;
+  font-size: calc(.83rem * var(--text-scale));
 }
 .review-detail-summary h1 {
   margin-block: 9px 12px;
   color: var(--forest);
-  font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+  font-size: calc(clamp(1.9rem, 3.4vw, 3.1rem) * var(--text-scale));
   overflow-wrap: anywhere;
 }
 .review-actions {
@@ -4333,7 +4335,7 @@ th small {
 .review-action-status:not(:empty) {
   flex-basis: 100%;
   color: var(--muted);
-  font-size: .84rem;
+  font-size: calc(.84rem * var(--text-scale));
 }
 .review-detail-body {
   margin-top: 25px;
@@ -4380,14 +4382,14 @@ th small {
 .rack-fit-fields legend {
   padding-inline: 4px;
   color: var(--forest);
-  font-size: .9rem;
+  font-size: calc(.9rem * var(--text-scale));
   font-weight: 650;
 }
 .rack-fit-fields label {
   display: grid;
   min-width: 0;
   gap: 3px;
-  font-size: .85rem;
+  font-size: calc(.85rem * var(--text-scale));
 }
 .rack-fit-fields input {
   width: 100%;
@@ -4404,7 +4406,7 @@ th small {
   margin: 6px 0 0;
 }
 .rack-fit-note {
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
 }
 .rack-format-comparison {
   margin-bottom: 16px;
@@ -4416,7 +4418,7 @@ th small {
   width: 100%;
   min-width: 450px;
   border-collapse: collapse;
-  font-size: .9rem;
+  font-size: calc(.9rem * var(--text-scale));
 }
 .rack-format-comparison :is(th, td) {
   padding: 10px;
@@ -4493,7 +4495,7 @@ th small {
 .rack-review-criteria span {
   display: block;
   color: var(--muted);
-  font-size: .87rem;
+  font-size: calc(.87rem * var(--text-scale));
 }
 .rack-review .review-detail-body {
   max-width: none;
@@ -4517,7 +4519,7 @@ th small {
 .rack-fit-guide dd {
   margin: 0 0 9px;
   color: var(--muted);
-  font-size: .9rem;
+  font-size: calc(.9rem * var(--text-scale));
 }
 .rack-fit-calculator {
   padding: 13px;
@@ -4562,7 +4564,7 @@ th small {
 .rack-format-photos figcaption {
   padding: 7px 10px;
   color: var(--forest);
-  font-size: .86rem;
+  font-size: calc(.86rem * var(--text-scale));
   font-weight: 600;
 }
 
@@ -4575,7 +4577,7 @@ th small {
 }
 .whey-quick-comparison .whey-criteria-table table {
   min-width: 380px;
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
 }
 .whey-comparison :is(#avis, section, .whey-reference-table th, #quiz-whey)[id] {
   scroll-margin-top: 9rem;
@@ -4586,7 +4588,7 @@ th small {
   gap: 8px;
   margin-top: 16px;
   color: var(--muted);
-  font-size: .84rem;
+  font-size: calc(.84rem * var(--text-scale));
 }
 .whey-hero-byline img {
   width: 36px;
@@ -4610,7 +4612,7 @@ th small {
   padding-bottom: .65rem;
   border-bottom: 1px solid var(--line);
   color: var(--forest);
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--text-scale));
 }
 .whey-comparison-nav ul {
   margin: .75rem 0 0;
@@ -4625,7 +4627,7 @@ th small {
   display: inline-block;
   padding-block: .35rem;
   color: var(--forest);
-  font-size: .92rem;
+  font-size: calc(.92rem * var(--text-scale));
   line-height: 1.4;
 }
 .whey-comparison-nav a:hover,
@@ -4789,7 +4791,7 @@ th small {
 .whey-comparison .product-catalog-copy h4 {
   margin: 0;
   color: #172235;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--text-scale));
   font-weight: 650;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -4815,7 +4817,7 @@ th small {
   box-shadow: inset 0 0 0 2px currentColor;
 }
 .whey-types-table tbody h3 {
-  font-size: .96rem;
+  font-size: calc(.96rem * var(--text-scale));
   line-height: 1.25;
 }
 .whey-editorial-copy h3,
@@ -4857,7 +4859,7 @@ th small {
 }
 .whey-needs .whey-quiz-step {
   margin: 9px 0 5px;
-  font-size: .86rem;
+  font-size: calc(.86rem * var(--text-scale));
 }
 .whey-needs .whey-quiz label {
   color: var(--forest);
@@ -5006,7 +5008,7 @@ th small {
   color: var(--forest);
 }
 .whey-mass-table thead th {
-  font-size: .86rem;
+  font-size: calc(.86rem * var(--text-scale));
 }
 .whey-mass-table tbody tr:nth-child(even) {
   background: #f7f8f4;
@@ -5017,7 +5019,7 @@ th small {
 }
 .whey-mass-table tbody th span {
   color: var(--muted);
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
   font-weight: 500;
 }
 .whey-mass-table tbody td {
@@ -5092,7 +5094,7 @@ th small {
 .legal-notice-status {
   margin-top: 20px;
   color: var(--muted);
-  font-size: .9rem;
+  font-size: calc(.9rem * var(--text-scale));
 }
 .legal-notice-section {
   padding: 24px 0;
@@ -5213,7 +5215,7 @@ th small {
   flex-wrap: wrap;
   gap: 4px 16px;
   color: var(--muted);
-  font-size: .88rem;
+  font-size: calc(.88rem * var(--text-scale));
 }
 .comparison-hub-latest {
   display: grid;
@@ -5291,8 +5293,8 @@ th small {
 .static-supplements { display: grid; gap: 5px; margin-inline-start: 10px; padding-inline-start: 6px; border-inline-start: 1px solid var(--line); }
 .static-supplements > div { display: flex; border-radius: 12px; }
 .static-supplements > div:has([aria-pressed="true"]) { background: var(--soft); font-weight: 650; }
-.complement-panel .static-supplements :is(button, a) { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; padding: 8px 6px; border: 0; background: transparent; color: inherit; font: inherit; font-size: .84rem; white-space: normal; text-align: left; cursor: pointer; }
+.complement-panel .static-supplements :is(button, a) { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; padding: 8px 6px; border: 0; background: transparent; color: inherit; font: inherit; font-size: calc(.84rem * var(--text-scale)); white-space: normal; text-align: left; cursor: pointer; }
 .static-supplements img { flex: none; width: 32px; height: 24px; border-radius: 4px; object-fit: cover; }
-.complement-panel .static-supplements a + button { flex: 0 0 34px; justify-content: center; font-size: 1.2rem; }
-.static-supplement-results .menu-tree-links { display: grid; gap: 4px; font-size: 1rem; }
+.complement-panel .static-supplements a + button { flex: 0 0 34px; justify-content: center; font-size: calc(1.2rem * var(--text-scale)); }
+.static-supplement-results .menu-tree-links { display: grid; gap: 4px; font-size: calc(1rem * var(--text-scale)); }
 @media (max-width: 480px) { .header .logo { width: clamp(108px, 37vw, 158px); } }
