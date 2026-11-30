@@ -5301,12 +5301,15 @@ th small {
 
 @supports (animation-timeline: view()) {
   @media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .home-front .training-feature {
+      view-timeline-name: --home-training;
+    }
     .home-front .training-image {
-      overflow: hidden;
+      overflow: clip;
     }
     .home-front .training-image img {
       animation: home-training-parallax linear both;
-      animation-timeline: view();
+      animation-timeline: --home-training;
       animation-range: entry 0% exit 100%;
     }
   }
