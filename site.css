@@ -3087,7 +3087,7 @@ th small {
   }
 }
 .home-faq-section {
-  margin-inline: clamp(10px, 5vw, 72px);
+  margin-inline: clamp(14px, 8vw, 112px);
 }
 .home-faq-section .home-faq {
   grid-template-columns: minmax(0, 1fr);
