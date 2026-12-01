@@ -3086,6 +3086,9 @@ th small {
     scroll-snap-align: start;
   }
 }
+.home-faq-section {
+  margin-inline: clamp(10px, 5vw, 72px);
+}
 .home-faq-section .home-faq {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
