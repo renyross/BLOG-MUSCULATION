@@ -232,9 +232,17 @@ for (const menu of document.querySelectorAll("[data-static-menu]")) {
   const choices = [...menu.querySelectorAll(".mega-menu-choice > input")];
   const panels = [...menu.querySelectorAll(".mega-menu-results")];
   const families = [...menu.querySelectorAll("[data-supplement]")];
+  const mobile = menu.closest(".mobile");
   function showPanel() {
-    const active = choices.find((choice) => choice.checked)?.getAttribute("aria-controls");
+    const choice = choices.find((item) => item.checked);
+    const active = choice?.getAttribute("aria-controls");
     panels.forEach((panel) => { panel.hidden = panel.id !== active; });
+    if (mobile && choice) {
+      const current = panels.find((item) => item.id === active);
+      const family = choice === choices[0] && families.find((item) => item.getAttribute("aria-pressed") === "true");
+      const row = family ? family.parentElement : choice.closest(".mega-menu-choice");
+      if (current && row) row.after(current);
+    }
   }
   choices.forEach((choice) => choice.addEventListener("change", showPanel));
   showPanel();

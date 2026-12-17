@@ -5296,8 +5296,8 @@ th small {
 .static-supplements { display: grid; gap: 5px; margin-inline-start: 10px; padding-inline-start: 6px; border-inline-start: 1px solid var(--line); }
 .static-supplements > div { display: flex; border-radius: 12px; }
 .static-supplements > div:has([aria-pressed="true"]) { background: var(--soft); font-weight: 650; }
-.complement-panel .static-supplements :is(button, a) { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; padding: 8px 6px; border: 0; background: transparent; color: inherit; font: inherit; font-size: calc(.84rem * var(--text-scale)); white-space: normal; text-align: left; cursor: pointer; }
-.static-supplements img { flex: none; width: 32px; height: 24px; border-radius: 4px; object-fit: cover; }
+.complement-panel .static-supplements > div > :is(button, a) { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; padding: 8px 6px; border: 0; background: transparent; color: inherit; font: inherit; font-size: calc(.84rem * var(--text-scale)); white-space: normal; text-align: left; cursor: pointer; }
+.static-supplements > div > :is(a, button) > img { flex: none; width: 32px; height: 24px; border-radius: 4px; object-fit: cover; }
 .complement-panel .static-supplements a + button { flex: 0 0 34px; justify-content: center; font-size: calc(1.2rem * var(--text-scale)); }
 .static-supplement-results .menu-tree-links { display: grid; gap: 4px; font-size: calc(1rem * var(--text-scale)); }
 @media (max-width: 480px) { .header .logo { width: clamp(108px, 37vw, 158px); } }
@@ -5952,3 +5952,14 @@ figure.whey-cost-pair {
 .whey-more[open] summary::after { transform: translateY(2px) rotate(225deg); }
 .whey-more[open] summary { margin-bottom: 16px; }
 .whey-more summary:hover { background: var(--accent); }
+
+.mobile .mega-menu-choices .complement-results {
+  min-width: 0;
+  padding: 10px 0 16px;
+}
+.mobile .mega-menu-panel > .mega-menu-content:has(> .mega-menu-results[hidden]):not(:has(> .mega-menu-results:not([hidden]))) {
+  display: none;
+}
+.mobile .mega-menu-choices, .mobile .static-supplements {
+  grid-template-columns: minmax(0, 1fr);
+}
