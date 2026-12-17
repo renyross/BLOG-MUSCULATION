@@ -5963,3 +5963,9 @@ figure.whey-cost-pair {
 .mobile .mega-menu-choices, .mobile .static-supplements {
   grid-template-columns: minmax(0, 1fr);
 }
+.mobile :is(.static-supplements, .mega-menu-supplements) .complement-results-heading {
+  justify-content: flex-end;
+}
+.mobile :is(.static-supplements, .mega-menu-supplements) .complement-results-heading h2 {
+  display: none;
+}
