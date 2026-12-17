@@ -276,3 +276,25 @@ for (const controls of document.querySelectorAll(".review-carousel-controls")) {
     track.scrollBy({ left: (index ? 1 : -1) * step, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }));
 }
+
+function mountBackToTop() {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "back-to-top";
+  button.setAttribute("aria-label", "Retour en haut");
+  button.title = "Retour en haut";
+  button.innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>';
+  document.body.append(button);
+  function refresh() {
+    const travel = document.documentElement.scrollHeight - window.innerHeight;
+    button.hidden = window.scrollY <= Math.min(500, Math.max(0, travel / 2));
+  }
+  refresh();
+  window.addEventListener("scroll", refresh, { passive: true });
+  window.addEventListener("resize", refresh);
+  button.addEventListener("click", () => {
+    document.querySelector("header.top a")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  });
+}
+mountBackToTop();

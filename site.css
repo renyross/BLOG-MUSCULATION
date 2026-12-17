@@ -5322,3 +5322,604 @@ th small {
   from { transform: translateY(3%) scale(1.09); }
   to { transform: translateY(-3%) scale(1.09); }
 }
+
+/* Comparatif whey */
+.whey-rail { margin: 18px 0; }
+.whey-comparison-page { --rail-radius: 6px; }
+.whey-comparison-page .review-detail-hero,
+.whey-comparison-page .review-detail-hero > img,
+.whey-comparison-page .review-detail-hero :is(.category, .button) {
+  border-radius: var(--rail-radius);
+}
+.whey-comparison-page .related-rail :is(.card, .category),
+.whey-comparison-page .whey-rail .whey-slide img {
+  border-radius: var(--rail-radius);
+}
+.whey-rail .review-grid { --review-gap: 12px; scrollbar-width: none; }
+.whey-rail .review-grid::-webkit-scrollbar { display: none; }
+.whey-rail .review-carousel-controls { margin-top: 0; }
+.whey-slide, .whey-sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.whey-slide {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px,1.3vw,17px);
+  border-radius: var(--rail-radius, 6px);
+  min-width: 0;
+  line-height: 1.3;
+}
+.whey-slide:is(:hover,:focus-within), .whey-sheet:has(:target) { border-color: var(--forest-hover); }
+.whey-slide a, .whey-photo a.button { text-decoration: none; }
+.whey-slide .whey-label { display: block; color: var(--ink); margin-bottom: 20px; }
+.whey-slide img, .whey-photo img {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.whey-slide img { height: clamp(150px,16vw,196px); margin-bottom: 16px; }
+.whey-label span {
+  display: inline-block;
+  background: var(--soft);
+  color: var(--accent-ink);
+  padding: 4px 9px;
+  font-size: .73rem;
+  font-weight: 700;
+  border-radius: var(--rail-radius, 6px);
+}
+.whey-label strong {
+  display: block;
+  margin: 9px 0 7px;
+  color: var(--muted);
+  font-size: .74rem;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.whey-label b { font-size: .91rem; }
+.whey-label:hover b { text-decoration: underline; }
+.whey-slide .whey-buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  margin-top: auto;
+  background: var(--forest);
+  color: var(--paper);
+  border-radius: var(--rail-radius, 6px);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.whey-slide .whey-buy:hover { background: var(--forest-hover); }
+.whey-buy span { font-size: 1rem; }
+.whey-sheet, .whey-sheet .whey-photo :is(img, .button) {
+  border-radius: var(--rail-radius, 6px);
+}
+.whey-photo a.button { color: var(--forest); }
+.whey-copy { font-size: .9rem; line-height: 1.55; }
+@media (max-width: 540px) {
+  .whey-rail .review-grid { grid-auto-columns: min(80%, 246px); }
+}
+.whey-sheet {
+  margin: 22px 0;
+  display: grid;
+  grid-template-columns: 28% minmax(0,1fr);
+  overflow: clip;
+}
+.whey-photo {
+  background: var(--photo-wash);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.whey-photo img { max-width: 240px; }
+.whey-photo .button { width: 100%; padding: 12px 6px; min-height: 44px; font-size: .85rem; }
+.whey-copy { padding: clamp(18px,3vw,30px); }
+.whey-copy h3[id] { margin: 0 0 14px; font-size: 1.25rem; line-height: 1.3; scroll-margin-top: 12rem; }
+.whey-copy p { margin: 0 0 12px; }
+.whey-facts { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.whey-facts strong { display: block; font-size: .78rem; color: var(--green); }
+.whey-facts ul { padding: 0; margin: 0; list-style: none; }
+.whey-facts li, .whey-facts p { margin: 0; font-size: .86rem; }
+.whey-facts > ul:only-child { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.whey-facts p:last-child { margin-top: 10px; }
+
+@media (max-width: 660px) {
+  .whey-sheet { display: flex; flex-direction: column; position: relative; }
+  .whey-photo { flex-direction: row; align-items: center; }
+  .whey-photo img { width: 100px; }
+  .whey-photo .button { max-width: 170px; }
+  .whey-copy h3[id] { scroll-margin-top: 16rem; }
+  .whey-facts > ul:only-child { grid-template-columns: 1fr; gap: 8px; }
+}
+
+#protein-price {
+  margin: 26px 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--rail-radius, 6px);
+  background: var(--photo-wash);
+  color: var(--ink);
+  line-height: inherit;
+  container-type: inline-size;
+}
+.price-heading, .price-range span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.price-heading strong { font-size: 1.05em; color: var(--forest); }
+.price-heading button {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: inherit;
+  cursor: pointer;
+}
+.price-fields, .price-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  color: var(--forest);
+  font-size: inherit;
+}
+.price-fields { margin: 18px 0; }
+.price-fields label { font-weight: 500; }
+.price-fields input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border-radius: var(--rail-radius, 6px);
+  padding: 10px 18px;
+  font-size: max(1em, 16px);
+  color: var(--ink);
+}
+.price-range { grid-column: 1 / -1; }
+.price-range b { color: var(--forest); font-size: inherit; }
+.price-range input {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.price-range input::-webkit-slider-runnable-track {
+  height: 22px;
+  border-radius: var(--rail-radius, 6px);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.price-range input::-moz-range-track {
+  height: 22px;
+  border-radius: var(--rail-radius, 6px);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.price-range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--forest);
+  box-shadow: 0 1px 5px #073c2e55;
+}
+.price-range input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--forest);
+  box-shadow: 0 1px 5px #073c2e55;
+}
+.price-error:not(:empty) { color: var(--error); margin-bottom: 16px; font-size: inherit; }
+.price-results {
+  background: var(--forest);
+  color: var(--paper);
+  padding: 16px 18px;
+  border-radius: var(--rail-radius, 6px);
+}
+.price-results output {
+  display: block;
+  margin-top: 9px;
+  color: var(--paper);
+  font-size: inherit;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.price-results > div:last-child output { color: var(--accent); }
+@container (max-width: 485px) {
+  .price-fields, .price-results { grid-template-columns: 1fr; gap: 12px; }
+  .price-results output { margin-top: 2px; }
+}
+
+/* Bibliographie et lectures complémentaires */
+.whey-reading h2[id] {
+  margin: 32px 0 16px;
+  color: var(--forest);
+  scroll-margin-top: 10rem;
+}
+.whey-reading :is(ol, ul) {
+  padding-inline-start: 1.4rem;
+  margin: 0 0 24px;
+}
+.whey-reading li {
+  margin: 0 0 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.whey-reading ol li { font-size: .8125rem; margin-bottom: 16px; }
+.whey-reading ol li::marker {
+  content: "[" counter(list-item) "]  ";
+  font-weight: 700;
+  color: var(--forest);
+}
+.whey-reading ul li::marker { color: var(--green); }
+.whey-reading a { color: var(--forest); text-decoration: none; }
+.whey-reading ol a { color: var(--ink); }
+.whey-reading a:is(:hover, :focus-visible) { text-decoration: underline; }
+#articles-whey { scroll-margin-top: 10rem; }
+
+.back-to-top:not([hidden]) {
+  position: fixed;
+  z-index: 8;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--forest);
+  box-shadow: 0 3px 14px rgb(7 60 46 / 20%);
+  cursor: pointer;
+}
+.back-to-top:is(:hover, :focus-visible) {
+  color: var(--forest);
+  background: var(--accent);
+}
+@media print {
+  .back-to-top:not([hidden]) { display: none; }
+}
+
+.whey-faq { margin: 18px 0 32px; border-top: 1px solid var(--line); }
+.whey-faq details { border-bottom: 1px solid var(--line); }
+.whey-faq summary { list-style: none; cursor: pointer; }
+.whey-faq summary::-webkit-details-marker { display: none; }
+.whey-faq summary h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0;
+  padding: 18px 2px;
+  color: var(--forest);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.whey-faq summary h3::after {
+  content: "";
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+              linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+}
+.whey-faq details[open] h3::after { background-size: 100% 2px, 0 0; }
+.whey-faq summary:hover h3 { color: var(--forest-hover); }
+.whey-faq details p { margin: 0; padding: 0 24px 20px 2px; color: var(--muted); line-height: 1.65; }
+
+.whey-type .whey-photo img {
+  background: var(--paper);
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 8px;
+}
+.whey-type .whey-photo .button { white-space: normal; text-align: center; }
+@media (max-width: 380px) {
+  .whey-type .whey-photo { padding: 12px; gap: 10px; }
+  .whey-type .whey-photo img { width: 82px; }
+}
+
+.related-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  row-gap: 16px;
+}
+.related-rail #articles-whey { margin: 0; }
+.related-rail .review-carousel-controls { grid-area: 1 / 2; margin: 0; }
+.whey-comparison-page .review-carousel-controls button {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--rail-radius, 6px);
+  font-size: 16px;
+}
+.whey-comparison-page .review-carousel-controls svg { width: 15px; height: 15px; }
+@media (pointer: coarse) {
+  .whey-comparison-page .review-carousel-controls { gap: 14px; padding: 7px; }
+  .whey-comparison-page .review-carousel-controls button::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+  }
+}
+.related-rail .review-grid {
+  --review-gap: 18px;
+  grid-column: 1 / -1;
+  grid-auto-columns: calc((100% - 2 * var(--review-gap)) / 3);
+  scrollbar-width: none;
+}
+.related-rail .review-grid::-webkit-scrollbar { display: none; }
+@media (max-width: 900px) {
+  .related-rail .review-grid { grid-auto-columns: calc((100% - var(--review-gap)) / 2); }
+}
+@media (max-width: 600px) {
+  .related-rail .review-grid { grid-auto-columns: 100%; }
+}
+
+figure.protein-levels, figure.amino-profile, figure.whey-process {
+  margin: 24px 0;
+  padding: clamp(15px, 2.4vw, 22px);
+  background: var(--paper);
+  border: 1px solid #e3e5e3;
+  border-radius: var(--rail-radius, 6px);
+  color: var(--ink);
+  line-height: inherit;
+  font-size: inherit;
+}
+.protein-levels figcaption, .amino-profile figcaption, .whey-process figcaption {
+  font-size: 1.05em;
+  font-weight: 700;
+  text-align: left;
+  color: inherit;
+  margin: 0;
+}
+.protein-levels .protein-track { border-radius: var(--rail-radius, 6px); }
+.protein-levels > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 15px;
+}
+.protein-levels strong {
+  font-size: inherit;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.protein-track {
+  grid-column: 1 / -1;
+  background: #e7e7e7;
+  border-radius: 7px;
+  height: 15px;
+}
+.protein-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #24836e;
+}
+.protein-levels > p { margin: 13px 0 0; font-size: inherit; }
+.whey-process > p {
+  margin: 13px 0 0;
+  color: #5e605f;
+  font-size: inherit;
+}
+
+.amino-profile { container-type: inline-size; }
+.amino-profile > strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 10px;
+  font-size: inherit;
+  color: var(--forest);
+}
+.amino-profile > strong::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.amino-profile > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.amino-profile > ul > li {
+  margin: 0;
+  padding: 15px 4px;
+  border-radius: var(--rail-radius, 6px);
+  text-align: center;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--forest);
+  background: var(--photo-wash);
+}
+.amino-profile > ul:first-of-type > li {
+  background: var(--forest);
+  color: var(--paper);
+}
+@container (max-width: 410px) {
+  .amino-profile > ul:last-of-type { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amino-profile > ul { gap: 6px; }
+  .amino-profile > ul > li { padding: 12px 2px; }
+}
+@container (max-width: 235px) {
+  .amino-profile > ul:first-of-type, .amino-profile > ul:last-of-type { grid-template-columns: 1fr; }
+}
+
+.whey-process > ol {
+  margin: 22px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.whey-process > ol > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  color: var(--muted);
+}
+.whey-process li:not(:last-child) { padding-bottom: 20px; }
+.whey-process li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.whey-process li > span {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--forest);
+  font-weight: 700;
+}
+.whey-process li strong {
+  display: block;
+  color: var(--forest);
+  font-size: inherit;
+  margin-bottom: 3px;
+}
+.whey-process > p { padding-top: 14px; border-top: 1px solid var(--line); }
+
+figure.whey-cost-pair {
+  margin: 22px 0 12px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--rail-radius, 6px);
+  background: var(--paper);
+  line-height: inherit;
+}
+.whey-cost-pair figcaption {
+  font-size: 1.05em;
+  font-weight: 650;
+  color: var(--ink);
+  text-align: left;
+}
+.cost-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 3px 12px;
+  margin-top: 20px;
+}
+.cost-row > span {
+  color: var(--forest);
+  font-size: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cost-row small { grid-column: 1 / -1; color: var(--muted); font-size: inherit; }
+.cost-row .protein-track { border-radius: var(--rail-radius, 6px); height: 9px; margin-top: 8px; }
+.cost-row:first-of-type .protein-track span { width: 75%; }
+.cost-row:last-of-type .protein-track span { width: 90%; }
+.whey-cost-pair > p {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--forest);
+  font-size: inherit;
+}
+.whey-cost-pair > p strong {
+  white-space: nowrap;
+  background: var(--soft);
+  padding: 2px 6px;
+  border-radius: var(--rail-radius, 6px);
+}
+.whey-cost-pair + p { color: var(--muted); font-size: inherit; }
+
+.nutripure-range {
+  margin: 18px 0 28px;
+  border: 1px solid var(--line);
+  overflow: clip;
+  border-radius: var(--rail-radius, 6px);
+  background: var(--paper);
+}
+.nutripure-range dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+.nutripure-range dl > div {
+  padding: clamp(16px, 2.4vw, 24px);
+  background: var(--paper);
+}
+.nutripure-range dt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.3;
+}
+.nutripure-range svg {
+  flex: none;
+  padding: 9px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rail-radius, 6px);
+  background: var(--soft);
+}
+.nutripure-range dd {
+  margin: 6px 0 0 52px;
+  font-size: inherit;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.nutripure-range > a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: var(--forest);
+  color: var(--paper);
+  font-weight: 650;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+.nutripure-range > a span { color: var(--accent); font-size: 1.35em; }
+.nutripure-range > a:is(:hover, :focus-visible) { background: var(--forest-hover); outline-offset: -4px; }
+@media (max-width: 670px) {
+  .nutripure-range dl { grid-template-columns: 1fr; }
+}
