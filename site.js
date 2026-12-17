@@ -252,6 +252,7 @@ for (const menu of document.querySelectorAll("[data-static-menu]")) {
   const cards = [...panel.querySelectorAll(".mega-menu-card")];
   const original = panel.querySelector(":scope > ul");
   const title = panel.querySelector("h2");
+  if (mobile) title.remove();
   const overview = panel.querySelector(".complement-all");
   const results = document.createElement("div");
   results.className = "static-supplement-results";
@@ -261,7 +262,8 @@ for (const menu of document.querySelectorAll("[data-static-menu]")) {
     const card = cards[index];
     if (!card) return;
     const link = card.querySelector(".mega-menu-card-link");
-    title.textContent = link.textContent.trim();
+    if (mobile) panel.setAttribute("aria-label", link.textContent.trim());
+    else title.textContent = link.textContent.trim();
     overview.href = link.href;
     const subcategories = card.querySelector(".menu-tree-links");
     results.replaceChildren(subcategories ? subcategories.cloneNode(true) : link.cloneNode(true));
