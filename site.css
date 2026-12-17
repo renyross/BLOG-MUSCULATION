@@ -5923,3 +5923,32 @@ figure.whey-cost-pair {
 @media (max-width: 670px) {
   .nutripure-range dl { grid-template-columns: 1fr; }
 }
+
+.whey-more { margin-top: 16px; }
+.whey-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: var(--rail-radius, 6px);
+  background: var(--soft);
+  color: var(--forest);
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+.whey-more summary::-webkit-details-marker,
+.whey-more:not([open]) summary span:last-child,
+.whey-more[open] summary span:first-child { display: none; }
+.whey-more summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.whey-more[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.whey-more[open] summary { margin-bottom: 16px; }
+.whey-more summary:hover { background: var(--accent); }
