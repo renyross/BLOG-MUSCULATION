@@ -5963,3 +5963,89 @@ figure.whey-cost-pair {
 .mobile .mega-menu-choices, .mobile .static-supplements {
   grid-template-columns: minmax(0, 1fr);
 }
+
+@media (max-width: 1100px) {
+  html:has(.mobile[open]) { overflow: hidden; }
+  .header .mobile > summary, .header .top-actions .icon-button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    color: var(--forest);
+  }
+  .mobile[open] > summary svg { display: none; }
+  .mobile[open] > summary::before, .mobile[open] > summary::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 25px;
+    height: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+  .mobile[open] > summary::after { transform: rotate(-45deg); }
+  .mobile > nav.mobile-nav {
+    --menu-row: clamp(56px, 9dvh, 85px);
+    position: fixed;
+    inset: var(--header-mobile-height) 0 0;
+    height: calc(100dvh - var(--header-mobile-height));
+    display: flex;
+    flex-direction: column;
+    padding: 8px 16px max(16px, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    color: var(--forest);
+    border: none;
+  }
+  .mobile-nav > * { flex: none; }
+  .mobile .mobile-nav > .complement-menu-with-overview > a,
+  .mobile .mobile-nav .complement-menu > summary,
+  .mobile .mobile-nav > .mobile-direct {
+    min-height: var(--menu-row);
+    font-size: 1.05rem;
+    font-weight: 550;
+    color: var(--forest);
+    padding-inline: 12px;
+  }
+  .mobile .mobile-nav > .complement-menu > summary,
+  .mobile .mobile-nav > .mobile-direct {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mobile .mobile-nav .complement-menu > summary svg { width: 20px; height: 20px; }
+  .mobile .mobile-nav .complement-menu[open] > summary svg { transform: rotate(180deg); }
+  .mobile .mobile-nav > a:last-child {
+    margin-top: auto;
+    background: var(--forest);
+    color: var(--paper);
+    padding: 16px;
+    text-align: center;
+    font-size: .94rem;
+    font-weight: 700;
+    border-radius: 6px;
+  }
+  .mobile .complement-panel { padding: 8px; border: 0; background: var(--paper); }
+  .mobile .mega-menu-categories > legend { display: none; }
+  .mobile .static-supplements > div > :is(button,a),
+  .mobile .mega-menu-supplements .mega-menu-supplement-link > a,
+  .mobile .mega-menu-supplements > .mega-menu-choice > span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 46px;
+    padding: 8px 10px;
+    font-size: .93rem;
+    font-weight: 600;
+    color: var(--forest);
+    white-space: normal;
+  }
+  .mobile .static-supplements > div > button::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+  }
+  .mobile .static-supplements > div > button[aria-pressed="true"]::after { transform: rotate(45deg); }
+  .mobile .mega-menu-supplements input:checked + span svg { transform: rotate(90deg); }
+}
